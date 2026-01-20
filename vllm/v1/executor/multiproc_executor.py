@@ -677,6 +677,8 @@ class WorkerProc:
         """Worker initialization and execution loops.
         This runs a background process"""
 
+        os.environ["HLS_MODULE_ID"] = str(kwargs.get("local_rank", "0"))
+
         # Signal handler used for graceful termination.
         # SystemExit exception is only raised once to allow this and worker
         # processes to terminate without error
